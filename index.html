@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GameHub Earn</title>
+<meta name="claude:search" content="GameHub Earn is a Telegram Mini App where users collect coins from check-ins, small games and referrals. Dark green design with wallet and payout requests.">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+<style>
+:root{--g:#2bffa0;--t:#00e0d0;--bg:#050a10;--card:#0d1620;--ln:#ffffff14}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(800px 400px at 80% -10%,#0f5f4a55,transparent 60%),var(--bg);color:#fff;min-height:100vh;padding-bottom:190px}
+h1{font-size:28px;font-weight:800}h1 b{color:var(--g)}h2{font-size:16px;font-weight:700}p,.mut{font-size:12.5px;color:#94a3b8}
+main{padding:16px}.tab{display:none}.tab.on{display:block}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:8px}
+.chip{display:inline-flex;gap:6px;align-items:center;border:1px solid #2bffa044;background:#2bffa010;color:var(--g);border-radius:999px;padding:7px 12px;font-weight:700;font-size:13px}
+.av{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#2bffa0,#0aa);display:flex;align-items:center;justify-content:center;font-weight:800;color:#052;font-size:20px;flex:none}
+.card{background:linear-gradient(160deg,#0f1c27,#0b141c);border:1px solid var(--ln);border-radius:22px;padding:16px;margin-bottom:12px}
+.bal{border-color:#2bffa055;box-shadow:0 0 40px #2bffa01a inset}
+.lab{font-size:11px;letter-spacing:2px;color:#7dd3c0;font-weight:700}.num{font-size:54px;font-weight:800;color:var(--g);line-height:1.1}
+.bar{height:8px;background:#ffffff14;border-radius:8px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--t));transition:width .5s}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.l{display:flex;gap:12px;align-items:center}
+.ic{width:46px;height:46px;border-radius:14px;background:#2bffa014;border:1px solid #2bffa033;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:11px 18px;color:#03140d;background:linear-gradient(135deg,var(--g),var(--t));cursor:pointer}
+button:active{transform:translateY(1px)}button:disabled{opacity:.4}button.g{background:#ffffff14;color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two .card{margin:0}.sec{font-size:19px;font-weight:800;margin:20px 2px 10px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.d{border:1px solid var(--ln);border-radius:12px;padding:8px 0;text-align:center;font-size:11px;color:#94a3b8;background:#ffffff08}.d b{display:block;font-size:13px;color:#cbd5e1}
+.d.ok{border-color:#2bffa066;background:#2bffa014;color:var(--g)}.d.cur{border:2px solid var(--g);color:#fff}
+.tag{background:#f97316;color:#fff;border-radius:8px;padding:2px 7px;font-size:10px;margin-left:6px}
+nav{position:fixed;bottom:calc(66px + env(safe-area-inset-bottom));left:12px;right:12px;z-index:5;display:flex;justify-content:space-around;background:#0b141cf2;border:1px solid var(--ln);border-radius:28px;padding:8px 4px;box-shadow:0 12px 30px #000b}
+nav div{text-align:center;font-size:11px;font-weight:700;color:#94a3b8;padding:6px 14px;border-radius:20px;cursor:pointer}nav b{display:block;font-size:21px}
+nav div.on{color:var(--g);background:#2bffa014}
+.ov{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;flex-direction:column;align-items:center;padding:60px 20px 20px;gap:14px;text-align:center}.ov.on{display:flex}
+.x{position:absolute;top:16px;right:20px;font-size:26px;cursor:pointer}
+.wheel{width:280px;height:280px;border-radius:50%;border:6px solid var(--g);position:relative;transition:transform 4s cubic-bezier(.17,.67,.12,1)}
+.sc{display:flex;gap:10px}.sc div{width:84px;height:100px;border-radius:16px;background:#1c2b38;border:1px solid var(--ln);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;cursor:pointer}
+.sc div.o{background:#2bffa014;border-color:#2bffa066;color:var(--g)}
+.nums{display:flex;gap:10px}.nums button{width:56px;height:56px;font-size:22px}
+input{width:100%;padding:12px;border-radius:12px;border:1px dashed #2bffa066;background:#ffffff08;color:#fff;font-size:13px;margin:8px 0}
+#toast{position:fixed;top:60px;left:50%;transform:translateX(-50%);background:#16222d;border:1px solid #2bffa055;color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;display:none;z-index:50}
+</style></head><body>
+<main>
+<section class="tab on" id="home">
+ <div class="top"><div class="l"><div class="av" id="av">G</div><div><p>Welcome back</p><h2 id="nm">Player</h2></div></div><div class="row" style="gap:6px"><div class="chip" id="sb" onclick="togSnd()">🔊</div><div class="chip">⚡ <span class="en">10/10</span></div></div></div>
+ <div class="card bal"><div class="lab">AVAILABLE BALANCE</div><div><span class="num bc">0</span> <b style="color:#7dd3c0">COINS</b></div><p>≈ ₹<span class="inr">0.00</span></p>
+  <div class="row mut" style="margin-top:12px"><span>Next payout</span><span><span class="bc">0</span> / <span class="mn">10,000</span></span></div><div class="bar"><i class="pb"></i></div></div>
+ <div class="two"><div class="card"><div class="l"><div class="ic">👥</div><div><p>Referrals</p><h2 class="rf">0</h2></div></div></div><div class="card"><div class="l"><div class="ic">🎁</div><div><p>From friends</p><h2 class="rc">0</h2></div></div></div></div>
+ <div class="card row" style="margin-top:12px"><div class="l"><div class="ic">＋</div><div><h2>Add to Home Screen</h2><p>Launch in one tap</p></div></div><button onclick="addHome()">Add</button></div>
+ <div class="sec">Quick actions</div>
+ <div class="card row" onclick="go('earn')"><div class="l"><div class="ic">✅</div><div><h2>Earn Coins</h2><p>Check-in, games and daily rewards</p></div></div>›</div>
+ <div class="card row" onclick="go('refer')"><div class="l"><div class="ic">🤝</div><div><h2>Invite &amp; earn</h2><p>+<span class="rv">20</span> coins for every friend</p></div></div>›</div>
+ <div class="card row" onclick="tg.openTelegramLink(CFG.CHANNEL)"><div class="l"><div class="ic">📢</div><div><h2>Join our community</h2><p>Updates and news</p></div></div>›</div>
+</section>
+<section class="tab" id="earn">
+ <div class="top"><h1>Earn <b>more</b></h1><div class="row" style="gap:6px"><div class="chip">⚡ <span class="en">10/10</span></div><div class="chip">🪙 <span class="bc">0</span></div></div></div>
+ <div class="card"><div class="row"><div class="l"><div class="ic">📅</div><div><h2>Daily check-in</h2><p>Come back every day for more</p></div></div><button id="ci" onclick="checkin()">Claim</button></div><div class="days" id="days"></div></div>
+ <div class="card row" id="adc"><div class="l"><div class="ic">▶️</div><div><h2>Watch an Ad <span class="tag">+<span class="ac">10</span></span></h2><p><span id="adn">0</span>/1 today · optional</p></div></div><button id="adb" onclick="watchAd()">Watch</button></div>
+ <div class="card row"><div class="l"><div class="ic">🔋</div><div><h2>Refill energy</h2><p>+5 energy · <span id="rfl">3</span> left today</p></div></div><button class="g" id="rfb" onclick="refill()">Refill</button></div>
+ <div class="sec">Games <span class="mut" style="font-weight:400;font-size:12px">· each play uses 1 ⚡</span></div>
+ <div class="card row"><div class="l"><div class="ic">🎡</div><div><h2>Spin &amp; Win</h2><p>Spin the wheel for coins</p></div></div><button onclick="openG('spin')">Play</button></div>
+ <div class="card row"><div class="l"><div class="ic">🎟️</div><div><h2>Scratch &amp; Win</h2><p>Scratch cards, win coins</p></div></div><button onclick="openG('scratch')">Play</button></div>
+ <div class="card row"><div class="l"><div class="ic">🔢</div><div><h2>Number Guess</h2><p>Pick 1–5, match to win 6 coins</p></div></div><button onclick="openG('guess')">Play</button></div>
+</section>
+<section class="tab" id="refer">
+ <div class="top"><h1>Refer &amp; <b>earn</b></h1></div>
+ <div class="card bal"><div class="lab">TOTAL REFERRAL EARNINGS</div><div><span class="num rc">0</span> <b style="color:#7dd3c0">COINS</b></div><p>+<span class="rv">20</span> coins for every friend who joins</p></div>
+ <div class="two"><div class="card"><p>Friends</p><h2 class="rf">0</h2></div><div class="card"><p>Per referral</p><h2 class="rv">20</h2></div></div>
+ <div class="sec">Your invite link</div><div class="card"><input id="lk" readonly><div class="two"><button class="g" onclick="copyL()">Copy</button><button onclick="shareL()">Share</button></div></div>
+ <div class="sec">How it works</div><div class="card"><p>1. Share your personal link.<br>2. Your friend opens the app through it.<br>3. You get coins for each new friend.</p></div>
+</section>
+<section class="tab" id="wallet">
+ <div class="top"><div><h1>Your <b>wallet</b></h1><p>Monthly payouts on the 1st of every month</p></div></div>
+ <div class="card bal"><div class="lab">TOTAL BALANCE</div><div><span class="num bc">0</span> <b style="color:#7dd3c0">COINS</b></div><p>Expected value: ₹<span class="inr">0.00</span></p>
+  <div class="row mut" style="margin-top:10px"><span><span class="mn">10,000</span> coins to qualify</span><span class="pc">0%</span></div><div class="bar"><i class="pb"></i></div></div>
+ <div class="two"><div class="card"><p>Next payout</p><h2 id="nd">1 Jan</h2><p id="ndd"></p></div><div class="card"><p>Minimum</p><h2>₹<span id="mi">50</span></h2><p>1,000 coins = ₹<span id="k">5</span></p></div></div>
+ <div class="sec">Payout details</div>
+ <div class="card"><h2>UPI withdrawal</h2><p>Enter your UPI ID. Requests are paid manually on the 1st of the month.</p><input id="upi" placeholder="name@bank"><button style="width:100%" onclick="payout()">Request payout</button></div>
+ <p style="margin:6px 4px">Coin value is set by the app owner and can change. Payouts are not guaranteed for coins earned by cheating or fake accounts.</p>
+</section>
+</main>
+<nav id="nav"></nav>
+<div class="ov" id="gv"><span class="x" onclick="closeG()">✕</span><h1 id="gt">Game</h1><p>⚡ <span class="en">10/10</span> · 1 energy per play</p><div id="gb" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:14px"></div></div>
+<div class="ov on" id="gate" style="justify-content:center"><h2>Loading…</h2></div>
+<div id="toast"></div>
+<script>
+/* ===== SETTINGS ===== */
+const CFG={BOT:"YourBotUsername",APP:"play",CHANNEL:"https://t.me/YOUR_CHANNEL",ADSGRAM_BLOCK_ID:"",INT_BLOCK_ID:""};
+/* ==================== */
+const tg=Telegram.WebApp;tg.ready();tg.expand();
+const $=id=>document.getElementById(id),Q=(c,f)=>document.querySelectorAll("."+c).forEach(f);
+/* ===== sound (Web Audio, no files) ===== */
+let AC=null,MUTE=localStorage.getItem("gh_mute")=="1";
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state=="suspended")AC.resume();return AC}
+function tone(f,t0,d,type,v,f2){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain(),n=c.currentTime+t0;o.type=type||"sine";o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v||.1,n+.01);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(c.destination);o.start(n);o.stop(n+d+.02)}
+function snd(n){try{tg.HapticFeedback[n=="err"?"notificationOccurred":"impactOccurred"](n=="err"?"error":n=="tap"||n=="tick"?"light":"medium")}catch(e){}
+ if(MUTE)return;const S={tap:()=>tone(520,0,.05,"triangle",.08),tick:()=>tone(900,0,.03,"square",.04),coin:()=>{tone(988,0,.08,"square",.06);tone(1319,.08,.2,"square",.06)},win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.18,"triangle",.12)),err:()=>tone(220,0,.22,"sawtooth",.07,110),scr:()=>tone(300,0,.09,"sawtooth",.05,150)};S[n]&&S[n]()}
+function togSnd(){MUTE=!MUTE;localStorage.setItem("gh_mute",MUTE?"1":"0");$("sb").textContent=MUTE?"🔇":"🔊";if(!MUTE)snd("tap")}
+document.addEventListener("click",e=>{if(e.target.closest("button,nav div,.card[onclick],.sc div,#sb"))snd("tap")},true);
+let ST=null,cur="",plays=0;
+const U=(tg.initDataUnsafe&&tg.initDataUnsafe.user)||{id:0,first_name:"Guest"};
+const toast=(m,bad)=>{if(bad)snd("err");else if(/^🎉/.test(m))snd("win");else if(/^(\+|✅|⚡)/.test(m))snd("coin");const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(t._t);t._t=setTimeout(()=>t.style.display="none",2300)};
+async function api(a,d){try{const r=await fetch("/api/app",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({initData:tg.initData,action:a},d||{}))});const j=await r.json();if(j.state){ST=j.state;paint()}if(!j.ok&&j.error)toast(j.error,1);return j}catch(e){toast("Network error",1);return{ok:false}}}
+const T=[["home","🏠","Home"],["earn","✅","Earn"],["refer","👥","Refer"],["wallet","👛","Wallet"]];
+$("nav").innerHTML=T.map(t=>`<div data-t="${t[0]}" onclick="go('${t[0]}')"><b>${t[1]}</b>${t[2]}</div>`).join("");
+function go(t){document.querySelectorAll(".tab").forEach(e=>e.classList.toggle("on",e.id==t));document.querySelectorAll("nav div").forEach(e=>e.classList.toggle("on",e.dataset.t==t));scrollTo(0,0)}
+const fmt=n=>Number(n).toLocaleString("en-IN");
+function paint(){const s=ST,c=s.cfg;$("nm").textContent=U.first_name;$("sb").textContent=MUTE?"🔇":"🔊";$("av").textContent=(U.first_name||"G")[0];
+ Q("bc",e=>e.textContent=fmt(s.coins));Q("inr",e=>e.textContent=(s.coins*c.coinInr).toFixed(2));Q("mn",e=>e.textContent=fmt(c.minCoins));
+ const p=Math.min(100,s.coins/c.minCoins*100);Q("pb",e=>e.style.width=p+"%");Q("pc",e=>e.textContent=Math.floor(p)+"%");
+ Q("en",e=>e.textContent=s.energy+"/"+c.maxE);Q("rf",e=>e.textContent=s.refs);Q("rc",e=>e.textContent=s.refCoins);Q("rv",e=>e.textContent=c.ref);
+ $("mi").textContent=fmt(c.minCoins*c.coinInr);$("k").textContent=fmt(1000*c.coinInr);$("ac").textContent=c.adCoins;
+ $("days").innerHTML=c.checkin.map((v,i)=>`<div class="d ${i<s.doneCount?"ok":""} ${i==s.cur?"cur":""}"><b>D${i+1}</b>+${v}${i<s.doneCount?" ✓":""}</div>`).join("");
+ $("ci").disabled=s.cur<0;$("ci").textContent=s.cur<0?"Claimed":"Claim +"+c.checkin[s.cur];
+ $("adn").textContent=1-s.adLeft;$("adb").disabled=s.adLeft<1||!adsOn;$("adc").style.display=adsOn?"":"none";$("rfl").textContent=s.refillLeft;$("rfb").disabled=s.refillLeft<1||!adsOn;
+ const n=new Date(),d=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth()+1,1));$("nd").textContent=d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});$("ndd").textContent="in "+Math.ceil((d-n)/864e5)+" days"}
+/* ads: always optional, always user-initiated */
+const adsOn=!!CFG.ADSGRAM_BLOCK_ID;let AdC=null,IC=null;
+async function showAd(){try{AdC=AdC||Adsgram.init({blockId:CFG.ADSGRAM_BLOCK_ID});const r=await AdC.show();return !!r.done}catch(e){toast("No ad available right now");return false}}
+async function inter(){plays++;if(CFG.INT_BLOCK_ID&&plays%3==0){try{IC=IC||Adsgram.init({blockId:CFG.INT_BLOCK_ID});await IC.show()}catch(e){}}}
+async function checkin(){const r=await api("checkin");if(r.ok)toast("+"+r.reward+" 🪙")}
+async function watchAd(){if(await showAd()){const r=await api("ad");if(r.ok)toast("+"+r.reward+" 🪙")}}
+async function refill(){if(await showAd()){const r=await api("refill");if(r.ok)toast("⚡ Energy refilled")}}
+function addHome(){tg.addToHomeScreen?tg.addToHomeScreen():toast("Use the ⋮ menu to add to Home Screen")}
+const link=()=>`https://t.me/${CFG.BOT}/${CFG.APP}?startapp=ref${U.id}`;$("lk").value=link();
+const copyL=()=>{navigator.clipboard.writeText(link());toast("Copied!")};
+const shareL=()=>tg.openTelegramLink("https://t.me/share/url?url="+encodeURIComponent(link())+"&text="+encodeURIComponent("Play small games and collect coins! 🎮"));
+async function payout(){const r=await api("payout",{upi:$("upi").value});if(r.ok)toast("✅ Request sent for ₹"+r.inr+". Paid on the 1st.")}
+/* games */
+const PZ=[0,1,1,2,2,3,5,10],CL=["#334155","#0ea5e9","#10b981","#f59e0b","#ec4899","#8b5cf6","#ef4444","#fbbf24"];let rot=0,busy=false;
+function openG(g){cur=g;$("gv").classList.add("on");const B=$("gb");$("gt").textContent={spin:"Spin & Win",scratch:"Scratch & Win",guess:"Number Guess"}[g];
+ if(g=="spin"){B.innerHTML=`<div style="position:relative"><div style="position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:30px;z-index:3">🔻</div><div class="wheel" id="wh" style="background:conic-gradient(${CL.map((c,i)=>c+" "+i*45+"deg "+(i+1)*45+"deg").join(",")})">${PZ.map((p,i)=>`<div style="position:absolute;left:50%;top:50%;width:40px;height:20px;margin:-10px 0 0 -20px;font-weight:800;transform:rotate(${i*45+22.5}deg) translateY(-100px)">${p}</div>`).join("")}</div></div><button id="go" onclick="doSpin()">SPIN</button>`}
+ if(g=="scratch")B.innerHTML=`<div class="sc"><div>?</div><div>?</div><div>?</div></div><button id="go" onclick="doScratch()">Get a card</button>`;
+ if(g=="guess")B.innerHTML=`<p>Pick a number</p><div class="nums">${[1,2,3,4,5].map(n=>`<button onclick="doGuess(${n})">${n}</button>`).join("")}</div><h2 id="gr"></h2>`}
+function closeG(){if(busy)return;$("gv").classList.remove("on")}
+async function doSpin(){if(busy)return;busy=true;const r=await api("play",{game:"spin"});if(!r.ok){busy=false;return}
+ let tt=0,dd=55;const tk=()=>{snd("tick");tt+=dd;dd*=1.075;if(tt<3900)setTimeout(tk,dd)};tk();rot+=1800+((360-(r.res.index*45+22.5)-(rot%360))+360)%360;$("wh").style.transform="rotate("+rot+"deg)";
+ setTimeout(async()=>{busy=false;toast(r.res.reward?"🎉 +"+r.res.reward+" coins":"Try again!");await inter()},4100)}
+async function doScratch(){if(busy)return;const r=await api("play",{game:"scratch"});if(!r.ok)return;busy=true;const c=[...document.querySelectorAll(".sc div")];$("go").disabled=true;let n=0;
+ c.forEach((e,i)=>{e.textContent="?";e.className="";e.onclick=()=>{if(e.className)return;e.textContent=r.res.cells[i];e.className="o";snd("scr");if(++n==3){busy=false;$("go").disabled=false;$("go").textContent="Another card";toast(r.res.reward?"🎉 +"+r.res.reward+" coins":"No match, try again!");inter()}}})}
+async function doGuess(n){if(busy)return;busy=true;const r=await api("play",{game:"guess",pick:n});busy=false;if(!r.ok)return;$("gr").textContent=r.res.reward?"🎉 It was "+r.res.n+"! +"+r.res.reward+" coins":"It was "+r.res.n+". Try again!";inter()}
+/* start */
+(async()=>{if(!tg.initData){$("gate").innerHTML="<h2>Please open this app from Telegram</h2>";return}
+ const r=await api("me");if(r.ok){$("gate").classList.remove("on");go("home")}else $("gate").innerHTML="<h2>Could not load. Please try again.</h2>"})();
+</script></body></html>
